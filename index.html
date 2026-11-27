@@ -245,6 +245,29 @@
     .svc-tier2{font-size:.88rem;font-weight:600;color:var(--amz-orange);margin-bottom:.5rem;}
     .svc-icon{width:36px;height:36px;border-radius:999px;background:var(--amz-orange-light);color:var(--amz-orange);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
     .svc-flags{margin-top:.8rem;font-size:1.1rem;letter-spacing:.2rem;}
+    .contact-table-wrap{overflow-x:auto;margin-bottom:.6rem;border:1px solid var(--border);border-radius:var(--radius-md)}
+    table.contact-table{width:100%;font-size:.82rem;border-collapse:collapse;min-width:560px}
+    table.contact-table th{font-weight:600;color:var(--text-light);text-align:left;padding:.45rem .8rem;border-bottom:2px solid var(--border);background:#fafafa;white-space:nowrap}
+    table.contact-table td{padding:.45rem .8rem;border-bottom:1px solid var(--bg-section);color:var(--text-secondary);vertical-align:middle;white-space:nowrap}
+    table.contact-table td.ct-cat{font-weight:700;color:var(--text-primary);background:var(--off-white);border-right:1px solid var(--border)}
+    table.contact-table td.ct-name{font-weight:600;color:var(--text-primary)}
+    table.contact-table a{color:var(--smile-orange-text)!important;text-decoration:none!important}
+    /* Compliance: per-site certification table (data from "Compliance details" tab) */
+    .cert-block{margin-top:1rem;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+    .cert-title{font-size:.9rem;font-weight:700;color:var(--text-primary);padding:.75rem 1rem .5rem;display:flex;align-items:center;gap:.4rem}
+    .cert-tabs{display:flex;gap:.35rem;padding:0 1rem .6rem;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+    .cert-tab{font-size:.8rem;border:1px solid var(--border);background:#fff;border-radius:999px;padding:.25rem .75rem;color:var(--text-secondary);display:flex;align-items:center;gap:.3rem;cursor:pointer}
+    .cert-tab img{height:13px}
+    .cert-tab.active{background:var(--amz-orange-light);border-color:var(--amz-orange);color:var(--smile-orange-text);font-weight:700}
+    .cert-tab .cnt{font-size:.7rem;background:var(--bg-section);border-radius:999px;padding:0 .4rem;color:var(--text-light)}
+    .cert-tab.active .cnt{background:#fff;color:var(--smile-orange-text)}
+    table.cert{width:100%;font-size:.82rem;border-collapse:collapse}
+    table.cert th{font-weight:600;color:var(--text-light);text-align:left;padding:.45rem 1rem;border-bottom:2px solid var(--border);background:#fafafa}
+    table.cert td{padding:.5rem 1rem;border-bottom:1px solid var(--bg-section);vertical-align:top;color:var(--text-secondary)}
+    table.cert td.mk{width:38%}
+    .mark-pill{display:inline-block;font-weight:700;color:var(--squid-ink);background:var(--amz-orange-light);border:1px solid #ffd2b3;border-radius:6px;padding:.05rem .5rem;font-size:.8rem}
+    .cert-foot{font-size:.74rem;color:var(--text-light);padding:.55rem 1rem;background:#fafafa}
+    .cert-empty{padding:.9rem 1rem;font-size:.82rem;color:var(--text-secondary)}
     .btn-outline-secondary{border-color:var(--border);color:var(--text-secondary);font-size:.82rem;border-radius:var(--radius-sm);transition:all .2s;}
     .btn-outline-secondary:hover{background:var(--amz-orange-light);border-color:var(--amz-orange);color:var(--amz-orange);}
 
@@ -483,6 +506,32 @@ function fmt(text){
 // just a placeholder ("未提供") or a leftover spreadsheet error (#ERROR! etc.),
 // and strip an error token that is glued onto an otherwise-valid value. Normal
 // punctuation inside real values (commas, 、 between numbers) is left untouched.
+// Multi-person contact cell, one person per line:
+//   "類別: 姓名, 電話, 手機, email"  ->  table grouped by 類別.
+// Returns "" (caller falls back to plain text) unless every line has that shape.
+function contactTable(v){
+  const lines=String(v).split(/\n/).map(s=>s.trim()).filter(Boolean);
+  if(lines.length<2) return "";
+  const rows=[];
+  for(const ln of lines){
+    const m=ln.match(/^([^:：]+)[:：]\s*(.+)$/); if(!m) return "";
+    const parts=m[2].split(/\s*[,，]\s*/).filter(Boolean);
+    const r={cat:m[1].trim(),name:parts.shift()||"",tel:"",mob:"",mail:""};
+    for(const x of parts){
+      if(/@/.test(x)) r.mail=x;
+      else if(/^(\+?886[\s-]?9|09)\d{2}[\s-]?\d{3}[\s-]?\d{3}$/.test(x.replace(/\s/g,""))) r.mob=x;
+      else r.tel=r.tel?r.tel+" / "+x:x;
+    }
+    if(!r.mail) return "";
+    rows.push(r);
+  }
+  let html=`<div class="contact-table-wrap"><table class="contact-table"><thead><tr><th>負責產品類別</th><th>聯絡人</th><th>電話</th><th>手機</th><th>Email</th></tr></thead><tbody>`;
+  rows.forEach((r,i)=>{
+    const span=rows.filter(x=>x.cat===r.cat).length, first=i===0||rows[i-1].cat!==r.cat;
+    html+=`<tr>${first?`<td class="ct-cat" rowspan="${span}">${esc(r.cat)}</td>`:""}<td class="ct-name">${esc(r.name)}</td><td>${esc(r.tel)||"—"}</td><td>${esc(r.mob)||"—"}</td><td><a href="mailto:${encodeURIComponent(r.mail)}">${esc(r.mail)}</a></td></tr>`;
+  });
+  return html+`</tbody></table></div>`;
+}
 function cleanContact(v){
   if(!v) return "";
   let s = String(v).trim();
@@ -851,19 +900,32 @@ function openDetail(name){
       svcKeys.splice(svcKeys.indexOf(curCat.name), 1);
       svcKeys.unshift(curCat.name);
     }
+    // Full-width compliance card (has cert table) goes last so it doesn't break
+    // the 2-column grid — except when browsing 合規稅務, where it stays first.
+    if(p.certs && !(curCat && /合規/.test(curCat.name))){
+      const ci=svcKeys.findIndex(k=>/合規/.test(k));
+      if(ci>-1) svcKeys.push(svcKeys.splice(ci,1)[0]);
+    }
     for(const cat of svcKeys){
       const d=p.svc[cat];
       const flagMap={"北美站":"flags/US.png","歐洲站":"flags/EU.png","日本站":"flags/JP.png","澳洲站":"flags/AU.png","中東站":"flags/沙烏地阿拉伯.png"};
       const flags=p.regions.map(r=>flagMap[r]?`<img src="${flagMap[r]}" alt="${r}" title="${r}" style="height:16px;vertical-align:middle;cursor:help;">`:"").filter(Boolean).join(" ");
       const catIcon=icon(cat);
-      svcHTML+=`<div class="col-12 col-md-6"><div class="svc-section h-100">
+      svcHTML+=`<div class="col-12${/合規/.test(cat)&&p.certs?"":" col-md-6"}"><div class="svc-section h-100">
         <div class="svc-header">
           <div class="svc-header-icon"><i class="bi ${catIcon}"></i></div>
           <div class="svc-header-title">${esc(cat)}</div>
         </div>
         <div class="svc-body">
-          ${d.sub?`<div class="svc-tier2"><span style="color:var(--text-secondary);font-weight:400;font-size:.84rem">提供的服務：</span>${esc(d.sub)}</div>`:""}
-          ${d.desc?`<div class="svc-desc">${fmt(d.desc)}</div>`:""}
+          ${(()=>{
+            // Compliance card with a cert table: the table replaces the
+            // repetitive sub/desc text for every provider that has one.
+            const certOnly=/合規/.test(cat)&&p.certs;
+            if(certOnly) return "";
+            return (d.sub?`<div class="svc-tier2"><span style="color:var(--text-secondary);font-weight:400;font-size:.84rem">提供的服務：</span>${esc(d.sub)}</div>`:"")
+                 + (d.desc?`<div class="svc-desc">${fmt(d.desc)}</div>`:"");
+          })()}
+          ${/合規/.test(cat)&&p.certs?renderCerts(p):""}
           <div class="svc-flags">${flags}</div>
         </div>
       </div></div>`;
@@ -893,7 +955,7 @@ function openDetail(name){
       <h5><i class="bi bi-person-lines-fill me-2"></i>聯絡資訊</h5>
       <div class="d-flex align-items-start gap-4">
         <div class="flex-grow-1">
-          ${(()=>{const v=cleanContact(p.contact);return v?`<p class="mb-1"><i class="bi bi-person me-2"></i>${esc(v)}</p>`:"";})()}
+          ${(()=>{const v=cleanContact(p.contact);if(!v) return "";const t=contactTable(v);return t||`<p class="mb-1"><i class="bi bi-person me-2"></i>${esc(v)}</p>`;})()}
           ${(()=>{const v=cleanContact(p.phone);return v?`<p class="mb-1"><i class="bi bi-telephone me-2"></i>${esc(v)}</p>`:"";})()}
           ${(()=>{const v=cleanContact(p.email);return v?`<p class="mb-1"><i class="bi bi-envelope me-2"></i><a href="mailto:${encodeURIComponent(v)}" style="color:inherit;text-decoration:underline;">${esc(v)}</a></p>`:"";})()}
           ${(()=>{const v=cleanContact(p.lineId);return v?`<p class="mb-1"><i class="bi bi-chat-dots me-2"></i>${esc(v)}</p>`:"";})()}
@@ -930,6 +992,38 @@ function openDetail(name){
     });
   };
   detailEl.addEventListener("click", detailEl._contactClickHandler);
+  initCerts(p);
+}
+
+/* ===== Compliance: per-site certification table ===== */
+const CERT_FLAG={"北美站":"flags/US.png","歐洲站":"flags/EU.png","日本站":"flags/JP.png","澳洲站":"flags/AU.png","中東站":"flags/沙烏地阿拉伯.png"};
+const CERT_ORDER=["北美站","歐洲站","日本站","澳洲站","中東站"];
+function certSites(p){ return CERT_ORDER.filter(s=>p.certs&&s in p.certs).concat(Object.keys(p.certs||{}).filter(s=>!CERT_ORDER.includes(s))); }
+function renderCerts(p){
+  const sites=certSites(p);
+  if(!sites.length) return "";
+  if(!sites.some(s=>p.certs[s].length))
+    return `<div class="cert-block"><div class="cert-empty"><i class="bi bi-chat-dots me-1" style="color:var(--amz-orange)"></i>各站點適用的檢測認證項目，請直接洽詢服務商。</div></div>`;
+  return `<div class="cert-block" id="certBlock"><div class="cert-title"><i class="bi bi-patch-check" style="color:var(--amz-orange)"></i>各站點檢測認證項目</div>
+    <div class="cert-tabs">${sites.map(s=>`<button type="button" class="cert-tab" data-site="${esc(s)}">${CERT_FLAG[s]?`<img src="${CERT_FLAG[s]}" alt="">`:""}${esc(s)}${p.certs[s].length?`<span class="cnt">${p.certs[s].length}</span>`:""}</button>`).join("")}</div>
+    <div class="cert-panel"></div>
+    <div class="cert-foot"><i class="bi bi-info-circle me-1"></i>實際適用標章依產品規格而定，請與服務商確認。</div></div>`;
+}
+function initCerts(p){
+  const block=$("certBlock"); if(!block) return;
+  const panel=block.querySelector(".cert-panel"), sites=certSites(p);
+  function show(site){
+    block.querySelectorAll(".cert-tab").forEach(t=>t.classList.toggle("active",t.dataset.site===site));
+    const rows=p.certs[site]||[];
+    panel.innerHTML=rows.length
+      ?`<table class="cert"><thead><tr><th>認證 / 服務項目</th><th>適用產品</th></tr></thead><tbody>${rows.map(([m,d])=>`<tr><td class="mk"><span class="mark-pill">${esc(m)}</span></td><td>${esc(d)||"—"}</td></tr>`).join("")}</tbody></table>`
+      :`<div class="cert-empty"><i class="bi bi-chat-dots me-1" style="color:var(--amz-orange)"></i>支援${esc(site)}，詳細檢測項目請直接洽詢服務商。</div>`;
+  }
+  block.querySelectorAll(".cert-tab").forEach(t=>t.addEventListener("click",()=>{
+    show(t.dataset.site);
+    gtag("event","cert_tab_click",{provider_name:p.name,site:t.dataset.site});
+  }));
+  show(sites.includes(curSite)?curSite:(sites.find(s=>p.certs[s].length)||sites[0]));
 }
 
 /* ===== Search ===== */
@@ -971,9 +1065,17 @@ function runSearch(){
       p.regions.join(" "),
       Object.keys(p.svc||{}).join(" "),
       Object.values(p.svc||{}).map(s=>(s.sub||"")+" "+(s.desc||"")).join(" "),
-      p.routes?Object.entries(p.routes).map(([c,m])=>c+" "+m).join(" "):""
-    ].join(" "));
-    return haystack.includes(q);
+      p.routes?Object.entries(p.routes).map(([c,m])=>c+" "+m).join(" "):"",
+      // Compliance cert table: "<site> <mark> <products>" per row, so "日本 pse"
+      // or "fcc" finds providers whose table lists that mark.
+      p.certs?Object.entries(p.certs).map(([site,rows])=>site+" "+rows.map(r=>r.join(" ")).join(" ")).join(" "):""
+    ].join(" ").replace(/https?:\/\/\S+/gi," "));  // drop URLs: short links like pse.is/… falsely matched "pse"
+    // Space-separated words are ANDed ("日本 pse" = has 日本 AND has pse),
+    // instead of requiring the exact phrase.
+    // Latin words match whole-word only ("ce" must not hit "service", "ul" not "result").
+    return q.split(/\s+/).filter(Boolean).every(t=>/^[a-z0-9]+$/.test(t)
+      ? new RegExp("(?<![a-z])"+t+"(?![a-z])").test(haystack)
+      : haystack.includes(t));
   });
   renderSPList(list);
   // Log search to GA4 so we can see what sellers actually type, and which queries
@@ -1022,7 +1124,7 @@ function boot(){
     name:r.n, contact:r.c||"", phone:r.p||"", email:r.e||"",
     lineId:r.l||"", intro:r.intro||"", tags:r.t||[], svc:r.svc||{},
     regions:r.r||[], website:r.w||"", score:r.score||0,
-    logoId:r.logoId||"", qrId:r.qrId||"", routes:r.routes||null,
+    logoId:r.logoId||"", qrId:r.qrId||"", routes:r.routes||null, certs:r.certs||null,
     awards:r.awards||[], awardNotes:r.awardNotes||{}, logoFile:r.logoFile||"", qrFile:r.qrFile||"",
     isSpn:r.isSpn||false,
     isAdsPartner:r.isAdsPartner||false, adsLink:r.adsLink||""

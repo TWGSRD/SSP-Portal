@@ -2,45 +2,45 @@
 window.PMM_NEWS_HOME="https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/";
 window.PMM_NEWS=[
 {
+"t": "2027 年 1 月 5 日之後，你的貨還能進美國嗎？四個問題確認你的 IOR 情形",
+"d": "2026-11-24",
+"type": "產品更新",
+"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/us-ior-import-rule-change-261124/thumb_ask.jpg",
+"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/us-ior-import-rule-change-261124"
+},
+{
+"t": "西班牙庫存可能變不可售？FBA 賣家還沒有 VIES 增值稅號，現在就要辦",
+"d": "2026-11-23",
+"type": "政策公告",
+"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/spain-fba-vies-vat-number-261123/thumb_docs.jpg",
+"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/spain-fba-vies-vat-number-261123"
+},
+{
+"t": "亞馬遜企業購促銷上線，只給企業買家看的限時折扣，2026 年免費使用",
+"d": "2026-11-23",
+"type": "產品更新",
+"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/amazon-business-buyer-promotions-261123/thumb_buyer.jpg",
+"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/amazon-business-buyer-promotions-261123"
+},
+{
+"t": "黑五網一自配送運費最低 6 折，亞馬遜「購買配送」限時折扣開跑",
+"d": "2026-11-19",
+"type": "產品更新",
+"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/fbm-black-friday-shipping-discount-261119/thumb_label.jpg",
+"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/fbm-black-friday-shipping-discount-261119"
+},
+{
+"t": "美國非美國 IOR 新規 2027 年 1 月 5 日生效，亞馬遜賣家現在就要確認進口安排",
+"d": "2026-11-18",
+"type": "政策公告",
+"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/us-ior-rule-seller-action-261118/thumb_inspect.jpg",
+"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/us-ior-rule-seller-action-261118"
+},
+{
 "t": "貨還沒出海，也能自動補到美國 FBA？GWD 自動補貨操作指南上線",
 "d": "2026-11-16",
 "type": "產品更新",
 "thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/gwd-auto-replenishment-us-fba-261116/thumb_van.jpg",
 "link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/gwd-auto-replenishment-us-fba-261116"
-},
-{
-"t": "一次檢測，16 個站點都能上架，亞馬遜全球一測通（GTO）正式開放電子電器品類",
-"d": "2026-11-13",
-"type": "產品更新",
-"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/gto-electronics-category-launch-261113/thumb_lab.jpg",
-"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/gto-electronics-category-launch-261113"
-},
-{
-"t": "2027 年 FBA 低庫存量費用怎麼算？用 3 個例子看懂新規",
-"d": "2026-11-13",
-"type": "政策公告",
-"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/fba-low-inventory-level-fee-261113/thumb_stock.jpg",
-"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/fba-low-inventory-level-fee-261113"
-},
-{
-"t": "亞馬遜銷售夥伴外掛程式 Beta 上線，賣家平台數據可以直接問 AI",
-"d": "2026-11-11",
-"type": "產品更新",
-"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/selling-partner-plugin-ai-agent-261111/thumb_social_global_fb01.png",
-"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/selling-partner-plugin-ai-agent-261111"
-},
-{
-"t": "2026 亞馬遜黑五網一，Deal 首度一天分兩次上架，美國站賣家最後一週的 5 個檢查",
-"d": "2026-11-11",
-"type": "產品更新",
-"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/amazon-bfcm-2026-official-playbook-261111/thumb_kv.jpg",
-"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/amazon-bfcm-2026-official-playbook-261111"
-},
-{
-"t": "AWD 美國站容量管理升級，即日起可查額度、申請容量預定",
-"d": "2026-11-11",
-"type": "產品更新",
-"thumb": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/assets/news/awd-us-capacity-reservation-upgrade-261111/thumb_facility.jpg",
-"link": "https://protozoa.dev/prototypes/d26f8faa-ed6a-4576-9f88-0f5df0806cde/#/article/awd-us-capacity-reservation-upgrade-261111"
 }
 ];
