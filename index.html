@@ -1068,7 +1068,7 @@ function renderCases(p){
       ${moreUrl?`<a href="${esc(moreUrl)}" target="_blank" rel="noopener noreferrer">前往服務商官網了解更多 <i class="bi bi-arrow-right"></i></a>`:""}</h5>
     ${body}
     ${hidden?`<button type="button" class="case-toggle" onclick="toggleCases(this,${cases.length})">顯示全部 ${cases.length} 則 <i class="bi bi-chevron-down"></i></button>`:""}
-    <div class="case-foot"><i class="bi bi-info-circle me-1"></i>案例內容由服務商提供，Amazon 未驗證。</div>
+    <div class="case-foot"><i class="bi bi-info-circle me-1"></i>案例內容由服務商提供。</div>
   </div>`;
 }
 function toggleCases(btn,n){
